@@ -26,6 +26,13 @@ func main(){
 	Avg(5)
 }
 
+func PrintQueue(queue *list.List){
+	for element := queue.Front(); element != nil; element = element.Next() {
+		fmt.Print(element.Value, " ")
+	}
+	fmt.Println("")
+}
+
 func EnQueue(q *list.List, value int){
 	q.PushBack(value)
 }
@@ -58,9 +65,10 @@ func Avg(N int){
 		}else{
 			front_num, _ := DeQueue(queue)
 			EnQueue(queue, stream_num)
+			PrintQueue(queue)
 			curr_sum = curr_sum-front_num+stream_num
 			avg := curr_sum/N
-			fmt.Println("Current Avg: ", avg)
+			fmt.Println("Current Avg: ", avg, "curr_sum: ", curr_sum, "N: ", N)
 		}
 	}
 }
