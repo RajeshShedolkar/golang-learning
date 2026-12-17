@@ -1,38 +1,52 @@
+
 package main
 
 import "fmt"
 
-func main(){
-	
-}
-
 type MaxHeap struct {
-	data []int
-	curr_pointer int
-	size int
-
+    data []int
 }
 
-func (h *MaxHeap) Insert(value int){
-	if len(h)==0{
-
-	}
-}
 func NewMaxHeap() *MaxHeap {
     return &MaxHeap{
         data: make([]int, 0),
-		curr_pointer: -1,
-		size: 5,
     }
 }
 
-func (h *MaxHeap) InsertHeap(value int){
-	if h.curr_pointer < 0{
-		h.data = append(h.data, value)
-		h.curr_pointer = 0
-	} else if h.curr_pointer==h.size{
-		fmt.Println("No more insertion allowed")
-	} else{
-		
-	}
+func (h *MaxHeap) HeapifyUp(index int) {
+    for index > 0 {
+        parentIndex := (index - 1) / 2
+
+        // Stop if Max Heap property is satisfied
+        if h.data[parentIndex] >= h.data[index] {
+            break
+        }
+
+        // Swap parent and child
+        h.data[parentIndex], h.data[index] =
+            h.data[index], h.data[parentIndex]
+
+        index = parentIndex
+    }
+}
+
+func (h *MaxHeap) InsertHeap(value int) {
+    h.data = append(h.data, value)
+
+    index := len(h.data) - 1
+    h.HeapifyUp(index)
+
+    fmt.Println("Heap:", h.data)
+}
+
+func main() {
+    h := NewMaxHeap()
+
+    arr := [8]int{12, 23, 3, 12, 34, 1, 2, 13}
+
+    for i := 0; i < len(arr); i++ {
+        h.InsertHeap(arr[i])
+    }
+
+    fmt.Println("Final Max Heap:", h.data)
 }
