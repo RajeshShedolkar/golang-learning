@@ -8,22 +8,22 @@ import (
 )
 
 func main(){
-	queue := list.New()
+	// queue := list.New()
 
-    queue.PushBack(10)
-    queue.PushBack(20)
-    queue.PushBack(30)
-    queue.PushBack(40)
+    // queue.PushBack(10)
+    // queue.PushBack(20)
+    // queue.PushBack(30)
+    // queue.PushBack(40)
 
     // Traverse
-	for queue.Len() > 0{
-		for element := queue.Front(); element != nil; element = element.Next() {
-			fmt.Print(element.Value, " ")
-		}
-	DeQueue(queue)
-	fmt.Println("\nCurrent Iteration completed")
-	}
-	Avg(5)
+	// for queue.Len() > 0{
+	// 	for element := queue.Front(); element != nil; element = element.Next() {
+	// 		fmt.Print(element.Value, " ")
+	// 	}
+	// DeQueue(queue)
+	// fmt.Println("\nCurrent Iteration completed")
+	// }
+	Avg(100)
 }
 
 func PrintQueue(queue *list.List){
@@ -49,7 +49,7 @@ func DeQueue(q *list.List)(int, bool){
 func RandomNumber()int{
 	rand_time_int :=  time.Duration(rand.IntN(1000)) 
 	time.Sleep(rand_time_int * time.Millisecond)
-	num := rand.IntN(100)
+	num := rand.IntN(100000)
 	return num
 }
 
@@ -65,7 +65,7 @@ func Avg(N int){
 		}else{
 			front_num, _ := DeQueue(queue)
 			EnQueue(queue, stream_num)
-			PrintQueue(queue)
+			// PrintQueue(queue)
 			curr_sum = curr_sum-front_num+stream_num
 			avg := curr_sum/N
 			fmt.Println("Current Avg: ", avg, "curr_sum: ", curr_sum, "N: ", N)
